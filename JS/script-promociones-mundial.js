@@ -461,6 +461,12 @@ function startFixturesPolling() {
 }
 
 async function bootPromocionesMundial() {
+  let theme = 'default';
+  if (window.TvTheme && typeof window.TvTheme.apply === 'function') {
+    theme = await window.TvTheme.apply({ snow: true });
+  }
+  const isMundial = theme === 'mundialista';
+
   promosJsonPath = window.LiveJsonSync
     ? window.LiveJsonSync.resolveJsonUrl(PROMOS_JSON)
     : PROMOS_JSON;
@@ -469,7 +475,9 @@ async function bootPromocionesMundial() {
     window.LiveJsonSync.preloadJson(promosJsonPath);
   }
 
-  startFixturesPolling();
+  if (isMundial) {
+    startFixturesPolling();
+  }
 
   const ui = promosRefreshUi();
   let data;
@@ -483,7 +491,7 @@ async function bootPromocionesMundial() {
     }
     await applyPromosUpdate(data, { silent: false, message: 'Cargando promociones…' });
   } catch (err) {
-    console.error('[PROMOS-MUNDIAL] Error cargando JSON:', err);
+    console.error('[PROMOS] Error cargando JSON:', err);
   } finally {
     if (ui) ui.hide();
   }

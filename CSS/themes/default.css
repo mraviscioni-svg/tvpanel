@@ -1,0 +1,9 @@
+/* Theme default: usa las variables base de styles.css / style-promociones.css */
+:root{
+  --bg:#0a0a0a;
+  --accent:#e11d48;
+  --accent-hover:#f43f5e;
+  --accent-2:#ffd23f;
+  --text:#f5f5f5;
+  --muted:#bdbdbd;
+}

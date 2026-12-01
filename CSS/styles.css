@@ -238,3 +238,71 @@ footer{padding:0 12px 12px;background:linear-gradient(180deg,#0b0b0b,#0a0a0a)}
   height:clamp(28px,5vh,44px);
   border-width:3px;
 }
+
+/* ===== Nieve (theme navidad / ?snow=1) ===== */
+html.snow-enabled .snow{
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  overflow:hidden;
+}
+html.snow-enabled .snow i{
+  position:absolute;
+  top:-12px;
+  left:var(--x, 50%);
+  width:var(--sz, 4px);
+  height:var(--sz, 4px);
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  opacity:var(--o, .7);
+  animation:tv-snow-fall var(--d, 10s) linear infinite;
+}
+@keyframes tv-snow-fall{
+  to{ transform:translate(var(--tx, 0), 110vh); }
+}
+
+/* Layout clásico: header sin chrome mundial */
+body.theme-classic .tv-frame{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+body.theme-classic .tv-frame > .app{
+  flex:1;
+  min-height:0;
+  display:grid;
+  grid-template-rows:var(--header-h) 1fr var(--footer-h);
+  height:100%;
+}
+body.theme-classic header.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:28px 18px 22px;
+  background:linear-gradient(180deg,#111,#0b0b0b);
+  border-bottom:1px solid #1e1e1e;
+}
+body.theme-classic .header-hero{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+body.theme-classic .header-date.clock,
+body.theme-classic .clock.header-date{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  line-height:1;
+  color:var(--text);
+}
+body.theme-classic main.layout.main-area{
+  min-height:0;
+}
+body.theme-classic footer{
+  min-height:0;
+}

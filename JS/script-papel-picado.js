@@ -39,9 +39,23 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => startPapelPicado());
-  } else {
+  async function bootPapelPicado() {
+    try {
+      if (window.TvTheme && typeof window.TvTheme.resolveTheme === 'function') {
+        const theme = await window.TvTheme.resolveTheme();
+        if (theme !== 'mundialista') return;
+      } else if (!document.body.classList.contains('index2-mundial') && !document.body.classList.contains('promo-v3')) {
+        return;
+      }
+    } catch (_) {
+      return;
+    }
     startPapelPicado();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => bootPapelPicado());
+  } else {
+    bootPapelPicado();
   }
 })();

@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Promociones · Mundial Diseño 3</title>
-  <meta name="theme-color" content="#0a1628">
+  <title>Promociones · Estancia Cardoso</title>
+  <meta name="theme-color" content="#070707">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
   <link rel="icon" href="/IMG/Logo.png">
-  <link rel="stylesheet" href="CSS/style-promociones-mundial.css?v=15">
-  <link rel="stylesheet" href="CSS/style-promociones-mundial-v3.css?v=4">
-  <link id="theme-css" rel="stylesheet" href="CSS/themes/mundialista.css?v=1">
+  <!-- Base clásica (themes: default, navidad, etc.) -->
+  <link rel="stylesheet" href="CSS/style-promociones.css?v=5">
+  <link id="theme-css" rel="stylesheet" href="CSS/themes/default.css?v=2">
+  <!-- Layout Mundial: solo se habilita si theme=mundialista -->
+  <link data-mundial-css rel="stylesheet" href="CSS/style-promociones-mundial.css?v=15" disabled>
+  <link data-mundial-css rel="stylesheet" href="CSS/style-promociones-mundial-v3.css?v=4" disabled>
 </head>
-<body class="promo-v3">
+<body class="theme-classic">
   <div class="tv-frame">
-    <div class="stadium-lights" aria-hidden="true"><span></span><span></span></div>
-    <div class="arg-papel-picado" aria-hidden="true"></div>
+    <div class="stadium-lights" aria-hidden="true" hidden><span></span><span></span></div>
+    <div class="arg-papel-picado" aria-hidden="true" hidden></div>
 
-    <header class="top-bar">
+    <header class="top-bar" id="promo-mundial-header" hidden>
       <div class="header-hero">
         <img class="brand-logo" src="/IMG/Logo.png" alt="Estancia" onerror="this.style.display='none'">
         <span class="header-sep" aria-hidden="true">–</span>
@@ -50,9 +53,9 @@
       </div>
     </header>
 
-    <div class="main-area">
+    <div class="main-area" id="promo-main">
       <section class="promo-stage">
-        <div class="arg-bunting" aria-hidden="true">
+        <div class="arg-bunting" aria-hidden="true" hidden>
           <div class="arg-bunting-rope"></div>
           <div class="arg-bunting-flags">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -64,7 +67,7 @@
         <div id="carousel"></div>
       </section>
 
-      <aside class="side-panel" id="match-panel">
+      <aside class="side-panel" id="match-panel" hidden>
         <div class="side-card match-card">
           <div class="match-card-left">
             <h3 id="match-title">Próximo · Argentina</h3>
@@ -76,11 +79,14 @@
       </aside>
     </div>
 
-    <div class="bottom-strip" aria-hidden="true"></div>
+    <div class="bottom-strip" aria-hidden="true" hidden></div>
   </div>
 
+  <div class="snow" aria-hidden="true"></div>
+
+  <script src="JS/theme-loader.js?v=1"></script>
   <script src="JS/live-json-sync.js?v=4"></script>
-  <script src="JS/script-papel-picado.js?v=2"></script>
-  <script src="JS/script-promociones-mundial.js?v=4"></script>
+  <script src="JS/script-papel-picado.js?v=3"></script>
+  <script src="JS/script-promociones-mundial.js?v=5"></script>
 </body>
 </html>

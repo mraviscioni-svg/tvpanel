@@ -2,6 +2,8 @@
 :root{
   --bg:#070707;
   --gold:#d8b15a;
+  --accent: #e11d48;
+  --accent-2: #d8b15a;
   --text:#f2f2f2;
   --muted: rgba(242,242,242,.72);
   --stroke: rgba(216,177,90,.22);
@@ -479,4 +481,67 @@ body{
 }
 @keyframes tvRefreshSpinPromo{
   to{ transform:rotate(360deg); }
+}
+
+/* ===== Modo clásico / themes (navidad, default, etc.) ===== */
+body.theme-classic{
+  background: var(--bg, #070707);
+  color: var(--text, #f2f2f2);
+}
+body.theme-classic .tv-frame{
+  width:100vw;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(900px 900px at 30% 18%, rgba(227,193,90,.14), transparent 60%),
+    radial-gradient(700px 700px at 82% 48%, rgba(255,255,255,.07), transparent 60%),
+    linear-gradient(180deg, var(--bg, #060606), #050505);
+}
+body.theme-classic .main-area{
+  position:absolute;
+  inset:0;
+  display:block !important;
+}
+body.theme-classic .promo-stage{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+body.theme-classic #carousel{
+  width:100%;
+  height:100%;
+  position:relative;
+}
+body.theme-classic .side-panel,
+body.theme-classic header.top-bar,
+body.theme-classic .bottom-strip,
+body.theme-classic .stadium-lights,
+body.theme-classic .arg-papel-picado,
+body.theme-classic .arg-bunting{
+  display:none !important;
+}
+
+/* Nieve */
+html.snow-enabled .snow{
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  overflow:hidden;
+}
+html.snow-enabled .snow i{
+  position:absolute;
+  top:-12px;
+  left:var(--x, 50%);
+  width:var(--sz, 4px);
+  height:var(--sz, 4px);
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  opacity:var(--o, .7);
+  animation:tv-snow-fall-promo var(--d, 10s) linear infinite;
+}
+@keyframes tv-snow-fall-promo{
+  to{ transform:translate(var(--tx, 0), 110vh); }
 }

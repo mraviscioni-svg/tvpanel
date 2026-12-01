@@ -9,20 +9,35 @@ function qsParamInt(name, def){ const u=new URL(location.href); const v=parseInt
   const paletteParam = (params.get('palette')||"").toLowerCase();// 'rojo' | 'verde' | 'oro'
   const snowParam    = params.get('snow');                       // '1' => activa nieve
 
-  const savedTheme   = localStorage.getItem('ec_theme');
-  const theme        = themeParam || savedTheme || 'default';
+  const savedTheme = localStorage.getItem('ec_theme');
+  let theme = themeParam || savedTheme || 'default';
 
   const link = document.getElementById('theme-css');
-  if (link) {
-    link.href  = `CSS/themes/${theme}.css`;
-    localStorage.setItem('ec_theme', theme);
+  const applyTheme = (name) => {
+    const t = String(name || 'default').replace(/[^a-z0-9._-]/gi, '');
+    if (link) link.href = `CSS/themes/${t}.css?v=${Date.now()}`;
+    try { localStorage.setItem('ec_theme', t); } catch (_) {}
+    document.documentElement.setAttribute('data-theme', t);
+    const snowOn = snowParam === '1' || t === 'navidad';
+    document.documentElement.classList.toggle('snow-enabled', snowOn);
+  };
+
+  applyTheme(theme);
+
+  // Preferir theme del admin si no vino por query
+  if (!themeParam) {
+    fetch('/backend/theme-public.php', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const backend = (data && data.defaultTheme) ? String(data.defaultTheme) : '';
+        if (backend) applyTheme(backend);
+      })
+      .catch(() => {});
   }
 
   const allowed = new Set(['','rojo','verde','oro']);
   const palette = allowed.has(paletteParam) ? paletteParam : '';
   document.documentElement.setAttribute('data-palette', palette);
-
-  if (snowParam === '1') document.documentElement.classList.add('snow-enabled');
 
   // helpers opcionales
   window.setTheme = (name) => {

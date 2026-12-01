@@ -5,7 +5,6 @@
   --accent-2:#e3c15a;
   --text:#f9f7f1;
   --muted:#cbc8bc;
-
   --gold:#e3c15a;
   --stroke:rgba(227,193,90,.34);
 }
@@ -28,6 +27,21 @@ html[data-palette="rojo"]{
   --accent-2:#f5a581;
 }
 
+html[data-theme="navidad"]{
+  background: var(--bg);
+}
+
+body.theme-classic{
+  background: var(--bg) !important;
+  color: var(--text);
+}
+
+body.theme-classic header.top-bar,
+body.theme-classic header{
+  background: linear-gradient(180deg, #1a2a1c, #0f1511) !important;
+  border-bottom: 1px solid rgba(227,193,90,.28) !important;
+}
+
 .category-title{
   border-color:rgba(227,193,90,.72) !important;
   background:linear-gradient(
@@ -39,7 +53,22 @@ html[data-palette="rojo"]{
   ) !important;
 }
 
-/* Si está activada nieve por query/config, se ve mejor en este theme */
+.badge,
+.badge-offer{
+  background: var(--accent-2) !important;
+  color: #1a1208 !important;
+}
+
+.item-price,
+.clock-time .hm,
+.price-amount,
+.promo-price,
+.amount{
+  color: var(--accent-2) !important;
+}
+
+/* Nieve más visible en navidad */
 html.snow-enabled .snow i{
-  background:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.95);
+  box-shadow: 0 0 6px rgba(255,255,255,.35);
 }
