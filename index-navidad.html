@@ -10,26 +10,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="CSS/styles.css?v=4">
-<link rel="stylesheet" href="CSS/style-index-navidad.css?v=2">
+<link rel="stylesheet" href="CSS/style-index-navidad.css?v=3">
 <link rel="icon" href="IMG/IsoLogo.png">
 </head>
 <body class="navidad-fest">
 <div class="app">
   <header>
     <div class="brand">
-      <span class="santa-hat" aria-hidden="true">
-        <span class="hat-body"></span>
-        <span class="hat-trim"></span>
-        <span class="hat-pom"></span>
-      </span>
+      <svg class="santa-hat" viewBox="0 0 120 110" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="hatRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff4d5d"/>
+            <stop offset="55%" stop-color="#d42133"/>
+            <stop offset="100%" stop-color="#9e1524"/>
+          </linearGradient>
+          <linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#d9d9d9"/>
+          </linearGradient>
+        </defs>
+        <!-- cuerpo del gorro -->
+        <path fill="url(#hatRed)" d="M18 72 C22 28 52 8 78 18 C98 26 108 48 102 70 L92 74 C96 52 88 36 72 30 C52 22 34 36 30 68 Z"/>
+        <!-- punta caída -->
+        <path fill="url(#hatRed)" d="M78 18 C96 10 112 22 108 40 C104 54 92 58 84 52 C90 44 92 34 84 28 C78 24 74 22 78 18 Z"/>
+        <!-- pompón -->
+        <circle cx="104" cy="46" r="12" fill="url(#hatFur)"/>
+        <circle cx="100" cy="42" r="3.2" fill="rgba(255,255,255,.85)"/>
+        <!-- ribete blanco -->
+        <ellipse cx="58" cy="78" rx="46" ry="16" fill="url(#hatFur)"/>
+        <ellipse cx="42" cy="74" rx="7" ry="5" fill="rgba(255,255,255,.7)"/>
+        <ellipse cx="62" cy="72" rx="6" ry="4.5" fill="rgba(255,255,255,.55)"/>
+        <ellipse cx="80" cy="75" rx="7" ry="5" fill="rgba(255,255,255,.65)"/>
+      </svg>
       <img src="IMG/Logo.png" alt="Estancia Cardoso">
-    </div>
-    <div class="header-bow" aria-hidden="true">
-      <span class="bow-loop left"></span>
-      <span class="bow-loop right"></span>
-      <span class="bow-knot"></span>
-      <span class="bow-tail left"></span>
-      <span class="bow-tail right"></span>
     </div>
     <div class="clock" id="clock">
       <div class="clock-date">—</div>
@@ -44,18 +57,47 @@
       </video>
 
       <div class="menu-header">
-        <div class="menu-bow" aria-hidden="true">
-          <span class="bow-loop left"></span>
-          <span class="bow-loop right"></span>
-          <span class="bow-knot"></span>
-          <span class="bow-tail left"></span>
-          <span class="bow-tail right"></span>
-        </div>
         <div class="menu-header-copy">
           <p class="menu-kicker">Estancia Cardoso · Navidad</p>
-          <h2>Cortes de temporada</h2>
+          <h2>
+            <svg class="title-bow" viewBox="0 0 96 64" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="bowRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff5a67"/>
+                  <stop offset="45%" stop-color="#d42133"/>
+                  <stop offset="100%" stop-color="#8f1422"/>
+                </linearGradient>
+                <linearGradient id="bowCenter" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff7380"/>
+                  <stop offset="100%" stop-color="#b01b2b"/>
+                </linearGradient>
+              </defs>
+              <!-- colas -->
+              <path fill="url(#bowRed)" d="M40 34 L18 60 L30 58 L46 38 Z"/>
+              <path fill="url(#bowRed)" d="M56 34 L78 60 L66 58 L50 38 Z"/>
+              <!-- lazos -->
+              <path fill="url(#bowRed)" d="M48 20 C28 4 6 16 12 34 C16 46 32 46 48 32 Z"/>
+              <path fill="url(#bowRed)" d="M48 20 C68 4 90 16 84 34 C80 46 64 46 48 32 Z"/>
+              <!-- brillos -->
+              <path fill="rgba(255,255,255,.28)" d="M28 18 C22 16 16 20 17 26 C19 22 24 20 28 18 Z"/>
+              <path fill="rgba(255,255,255,.22)" d="M68 18 C74 16 80 20 79 26 C77 22 72 20 68 18 Z"/>
+              <!-- nudo -->
+              <ellipse cx="48" cy="30" rx="9" ry="11" fill="url(#bowCenter)"/>
+              <ellipse cx="46" cy="27" rx="3" ry="4" fill="rgba(255,255,255,.35)"/>
+            </svg>
+            <span>Cortes de temporada</span>
+          </h2>
         </div>
-        <div class="badge">Felices Fiestas</div>
+        <div class="badge">
+          <svg class="badge-bow" viewBox="0 0 64 44" aria-hidden="true" focusable="false">
+            <path fill="#8f1422" d="M28 24 L12 40 L20 39 L32 26 Z"/>
+            <path fill="#8f1422" d="M36 24 L52 40 L44 39 L32 26 Z"/>
+            <path fill="#d42133" d="M32 14 C20 4 8 12 12 24 C14 32 24 32 32 22 Z"/>
+            <path fill="#d42133" d="M32 14 C44 4 56 12 52 24 C50 32 40 32 32 22 Z"/>
+            <ellipse cx="32" cy="20" rx="6" ry="7" fill="#b01b2b"/>
+          </svg>
+          Felices Fiestas
+        </div>
       </div>
 
       <div class="menu-body" id="menuBody">
