@@ -1,18 +1,17 @@
 /* =========================================================
    Estancia Cardoso — Cartelera Navidad (index-navidad.html)
-   Estética festiva + nieve cayendo (autocontenida).
-   No depende de theme-loader ni de ?snow=1.
+   Estética festiva + nieve + sombrero + moños
 ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@500;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@500;700;800;900&display=swap");
 
 :root{
   --bg:#0c1610;
   --bg-deep:#07100b;
-  --accent:#b52635;
-  --accent-deep:#7e1c2c;
-  --accent-2:#e3c15a;
-  --gold:#f0d78a;
+  --accent:#c4283a;
+  --accent-deep:#8b1e2c;
+  --accent-2:#e8c96a;
+  --gold:#f3d98a;
   --text:#f9f7f1;
   --muted:#c9c4b4;
   --stroke:rgba(227,193,90,.38);
@@ -22,7 +21,7 @@
 
 html, body.navidad-fest{
   background:
-    radial-gradient(900px 520px at 12% -8%, rgba(181,38,53,.22), transparent 55%),
+    radial-gradient(900px 520px at 12% -8%, rgba(196,40,58,.24), transparent 55%),
     radial-gradient(800px 480px at 92% 8%, rgba(227,193,90,.14), transparent 50%),
     radial-gradient(700px 600px at 50% 110%, rgba(31,107,58,.18), transparent 55%),
     var(--bg-deep);
@@ -37,7 +36,8 @@ body.navidad-fest .app{
 /* ---------- Header festivo ---------- */
 body.navidad-fest header{
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 5;
   background:
     linear-gradient(180deg, #1a2f20 0%, #0f1a13 70%, #0c1610 100%);
   border-bottom: 1px solid var(--stroke);
@@ -53,6 +53,7 @@ body.navidad-fest header::before{
   left:0; right:0; top:6px;
   height:10px;
   pointer-events:none;
+  z-index: 1;
   background-image:
     radial-gradient(circle, #ff5a5a 0 2px, transparent 3px),
     radial-gradient(circle, #ffe08a 0 2px, transparent 3px),
@@ -71,11 +72,124 @@ body.navidad-fest header::before{
   to  { opacity:1;   filter: drop-shadow(0 0 8px rgba(255,210,100,.55)); }
 }
 
+/* Marca + sombrero Papa Noel */
+body.navidad-fest .brand{
+  position: relative;
+  z-index: 3;
+}
+
 body.navidad-fest .brand img{
   max-height: 86px;
   filter:
     drop-shadow(0 4px 14px rgba(0,0,0,.45))
     drop-shadow(0 0 18px rgba(227,193,90,.22));
+}
+
+body.navidad-fest .santa-hat{
+  position: absolute;
+  top: -10px;
+  left: -6px;
+  width: 54px;
+  height: 46px;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.35));
+  animation: santa-bob 2.8s ease-in-out infinite;
+}
+
+@keyframes santa-bob{
+  0%,100%{ transform: rotate(-18deg) translateY(0); }
+  50%{ transform: rotate(-14deg) translateY(-3px); }
+}
+
+body.navidad-fest .santa-hat .hat-body{
+  position: absolute;
+  left: 8px; top: 4px;
+  width: 34px; height: 28px;
+  background: linear-gradient(160deg, #e23b4a 0%, #b01e2e 70%, #8d1623 100%);
+  border-radius: 60% 60% 8% 8% / 70% 70% 12% 12%;
+  transform: skewX(-8deg);
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,.12);
+}
+
+body.navidad-fest .santa-hat .hat-body::before{
+  content:"";
+  position:absolute;
+  right: -10px; top: -2px;
+  width: 18px; height: 16px;
+  background: linear-gradient(140deg, #e23b4a, #9e1a28);
+  border-radius: 40% 60% 50% 40%;
+  transform: rotate(28deg);
+}
+
+body.navidad-fest .santa-hat .hat-trim{
+  position: absolute;
+  left: 4px; bottom: 4px;
+  width: 42px; height: 12px;
+  background: linear-gradient(180deg, #fff, #e8e8e8);
+  border-radius: 999px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+
+body.navidad-fest .santa-hat .hat-pom{
+  position: absolute;
+  right: 0; top: -2px;
+  width: 14px; height: 14px;
+  background: radial-gradient(circle at 35% 35%, #fff, #d9d9d9 70%);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,.25);
+}
+
+/* Moño dorado del header (junto al reloj) */
+body.navidad-fest .header-bow{
+  position: absolute;
+  right: clamp(150px, 18vw, 260px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 40px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.35));
+}
+
+body.navidad-fest .header-bow .bow-loop{
+  position: absolute;
+  top: 6px;
+  width: 22px;
+  height: 26px;
+  background: linear-gradient(160deg, #f0d78a, #c9a045 55%, #a8842e);
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+}
+body.navidad-fest .header-bow .bow-loop.left{ left: 2px; transform: rotate(-18deg); }
+body.navidad-fest .header-bow .bow-loop.right{ right: 2px; transform: rotate(18deg); }
+
+body.navidad-fest .header-bow .bow-knot{
+  position: absolute;
+  left: 50%; top: 10px;
+  width: 14px; height: 16px;
+  margin-left: -7px;
+  background: linear-gradient(180deg, #ffe7a8, #c9a045);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  z-index: 2;
+}
+
+body.navidad-fest .header-bow .bow-tail{
+  position: absolute;
+  top: 24px;
+  width: 12px; height: 18px;
+  background: linear-gradient(180deg, #e3c15a, #a8842e);
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+}
+body.navidad-fest .header-bow .bow-tail.left{ left: 14px; transform: rotate(-12deg); }
+body.navidad-fest .header-bow .bow-tail.right{ right: 14px; transform: rotate(12deg); }
+
+body.navidad-fest .clock{
+  position: relative;
+  z-index: 3;
 }
 
 body.navidad-fest .clock-date{
@@ -106,40 +220,151 @@ body.navidad-fest .menu::before{
 }
 
 body.navidad-fest .menu-header{
-  border-bottom: 1px solid rgba(227,193,90,.18);
+  position: relative;
+  border-bottom: 1px solid rgba(227,193,90,.22);
+  padding: 1vh 16px 1.2vh;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Moño rojo en el header del menú */
+body.navidad-fest .menu-bow{
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 32px;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,.35));
+}
+
+body.navidad-fest .menu-bow .bow-loop{
+  position: absolute;
+  top: 4px;
+  width: 16px;
+  height: 20px;
+  background: linear-gradient(160deg, #e84b5a, #a61f2d 60%, #7f1622);
+  border-radius: 50% 50% 42% 42%;
+}
+body.navidad-fest .menu-bow .bow-loop.left{ left: 1px; transform: rotate(-20deg); }
+body.navidad-fest .menu-bow .bow-loop.right{ right: 1px; transform: rotate(20deg); }
+body.navidad-fest .menu-bow .bow-knot{
+  position: absolute;
+  left: 50%; top: 7px;
+  width: 11px; height: 13px;
+  margin-left: -5.5px;
+  background: linear-gradient(180deg, #ff6a76, #b52635);
+  border-radius: 3px;
+  z-index: 2;
+}
+body.navidad-fest .menu-bow .bow-tail{
+  position: absolute;
+  top: 18px;
+  width: 9px; height: 14px;
+  background: linear-gradient(180deg, #d63646, #8d1a26);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+}
+body.navidad-fest .menu-bow .bow-tail.left{ left: 10px; transform: rotate(-14deg); }
+body.navidad-fest .menu-bow .bow-tail.right{ right: 10px; transform: rotate(14deg); }
+
+body.navidad-fest .menu-header-copy{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+body.navidad-fest .menu-kicker{
+  margin: 0;
+  font-family: "Cinzel", "Montserrat", serif;
+  font-size: calc(var(--fs-scale) * clamp(11px, 1.5vh, 14px));
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(243,217,138,.78);
 }
 
 body.navidad-fest .menu-header h2{
+  margin: 0;
   font-family: "Cinzel", "Montserrat", serif;
-  font-weight: 700;
-  letter-spacing: .8px;
-  color: var(--gold);
-  text-shadow: 0 0 16px rgba(227,193,90,.2);
+  font-weight: 800;
+  font-size: calc(var(--fs-scale) * clamp(22px, 3.2vh, 34px));
+  letter-spacing: .06em;
+  line-height: 1.05;
+  color: #fff6d8;
+  text-shadow:
+    0 1px 0 rgba(0,0,0,.35),
+    0 0 22px rgba(227,193,90,.28);
 }
 
 body.navidad-fest .badge{
-  background: linear-gradient(180deg, #f0d78a, #d4a84a);
+  background: linear-gradient(180deg, #f3d98a, #d4a84a);
   color: #1a1208;
   border: 1px solid rgba(227,193,90,.65);
   box-shadow: 0 0 0 1px rgba(181,38,53,.25), 0 6px 16px rgba(227,193,90,.22);
   text-transform: uppercase;
-  letter-spacing: .4px;
+  letter-spacing: .5px;
+  font-weight: 900;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Títulos de categoría: cinta/ribbon limpia (sin candy-cane feo) */
+body.navidad-fest .category{
+  gap: 8px;
 }
 
 body.navidad-fest .category-title{
-  font-family: "Cinzel", "Montserrat", serif;
+  position: relative;
+  margin: 2px 8px 8px !important;
+  padding: 10px 22px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(243,217,138,.55) !important;
+  background:
+    linear-gradient(90deg, rgba(141,22,35,.2), transparent 18%, transparent 82%, rgba(141,22,35,.2)),
+    linear-gradient(180deg, #1f6b3a 0%, #175530 48%, #123f24 100%) !important;
   color: #fff8e8 !important;
-  border-color: rgba(227,193,90,.72) !important;
-  background: linear-gradient(
-    180deg,
-    rgba(126,28,44,.95) 0%,
-    rgba(126,28,44,.95) 50%,
-    rgba(33,109,59,.88) 50%,
-    rgba(33,109,59,.88) 100%
-  ) !important;
+  font-family: "Cinzel", "Montserrat", serif !important;
+  font-weight: 800 !important;
+  font-size: calc(var(--fs-scale) * clamp(17px, 2.7vh, 26px)) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+  text-align: center;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.22),
-    0 8px 22px rgba(0,0,0,.28);
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 8px 20px rgba(0,0,0,.28) !important;
+  overflow: visible;
+}
+
+/* Brillo superior tipo cinta */
+body.navidad-fest .category-title::before{
+  content:"";
+  position: absolute;
+  left: 10%; right: 10%;
+  top: 2px;
+  height: 40%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), transparent);
+  pointer-events: none;
+}
+
+/* Puntas de cinta a los costados */
+body.navidad-fest .category-title::after{
+  content:"";
+  position: absolute;
+  left: -7px; right: -7px;
+  top: 50%;
+  height: 18px;
+  margin-top: -9px;
+  background:
+    linear-gradient(90deg, #c4283a 0 10px, transparent 10px),
+    linear-gradient(270deg, #c4283a 0 10px, transparent 10px);
+  background-repeat: no-repeat;
+  background-position: left center, right center;
+  clip-path: polygon(0 50%, 10px 0, 10px 100%, 0 50%, 100% 50%, calc(100% - 10px) 0, calc(100% - 10px) 100%, 100% 50%);
+  opacity: .95;
+  pointer-events: none;
+  z-index: -1;
 }
 
 body.navidad-fest .item{
@@ -152,7 +377,7 @@ body.navidad-fest .item-name{
 }
 
 body.navidad-fest .badge-offer{
-  background: linear-gradient(180deg, #f0d78a, #d4a84a);
+  background: linear-gradient(180deg, #f3d98a, #d4a84a);
   color: #1a1208;
 }
 
@@ -194,9 +419,10 @@ body.navidad-fest .foot-title{
   font-family: "Cinzel", "Montserrat", serif;
   color: var(--gold);
   letter-spacing: .5px;
+  font-weight: 700;
 }
 
-/* ---------- Nieve (siempre activa en esta página) ---------- */
+/* ---------- Nieve ---------- */
 body.navidad-fest .snow{
   pointer-events: none;
   position: fixed;
@@ -222,10 +448,6 @@ body.navidad-fest .snow i{
 }
 
 @keyframes navidad-fest-fall{
-  0%{
-    transform: translate3d(0, -2vh, 0);
-  }
-  100%{
-    transform: translate3d(var(--tx, 0), 110vh, 0);
-  }
+  0%{ transform: translate3d(0, -2vh, 0); }
+  100%{ transform: translate3d(var(--tx, 0), 110vh, 0); }
 }
