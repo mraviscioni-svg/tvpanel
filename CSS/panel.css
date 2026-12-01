@@ -71,5 +71,29 @@ main{
 .badge-right{display:inline-flex; align-items:center; gap:8px;font-size:12px; color:var(--muted)}
 .dot{width:8px; height:8px; border-radius:50%; background: radial-gradient(circle at 30% 30%, var(--accent-2), #a37c16); box-shadow: 0 0 8px rgba(255,210,63,.45)}
 
-/* nieve opcional si el theme la usa */
-html.snow-enabled .snow{pointer-events:none; position:fixed; inset:0; z-index:9999}
+/* nieve opcional (theme navidad / ?snow=1) */
+html.snow-enabled .snow,
+html[data-theme="navidad"] .snow{
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  overflow:hidden;
+}
+html.snow-enabled .snow i,
+html[data-theme="navidad"] .snow i{
+  position:absolute;
+  top:-12px;
+  left:var(--x, 50%);
+  width:var(--sz, 4px);
+  height:var(--sz, 4px);
+  border-radius:50%;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 0 6px rgba(255,255,255,.35);
+  opacity:var(--o, .7);
+  animation:navidad-snow-fall var(--d, 10s) linear infinite;
+  will-change:transform;
+}
+@keyframes navidad-snow-fall{
+  to{ transform:translate(var(--tx, 0), 110vh); }
+}

@@ -761,7 +761,12 @@ async function init() {
     }
   }
 }
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    if (typeof applyThemeFromConfig === 'function') await applyThemeFromConfig();
+  } catch (_) {}
+  init();
+});
 
 // (Compat: si en tu HTML quedaba algo que llamaba a "startSplitRightCarousels", lo dejamos no-op)
 function startSplitRightCarousels(){ /* no-op: ahora manejamos un carrusel dinámico */ }
@@ -783,62 +788,21 @@ function startSnow(n=160){
     layer.appendChild(f);
   }
 }
-// Si usás nieve, descomentá la siguiente línea:
- document.addEventListener('DOMContentLoaded', ()=> startSnow(180));
-
 /* =========================
-   THEME / PALETTE / SNOW (no pisa al HTML)
+   THEME / PALETTE / SNOW
    ========================= */
-let __defaultThemePromise = null;
-function fetchDefaultThemeFromServer() {
-  if (__defaultThemePromise) return __defaultThemePromise;
-  __defaultThemePromise = fetch('/backend/theme-public.php', { cache: 'no-store' })
-    .then(r => r.ok ? r.json() : null)
-    .then(data => (data && data.defaultTheme) ? String(data.defaultTheme) : 'default')
-    .catch(() => 'default');
-  return __defaultThemePromise;
-}
-
-async function applyThemeFromConfig(){
+async function applyThemeFromConfig() {
+  if (window.TvTheme && typeof window.TvTheme.apply === 'function') {
+    await window.TvTheme.apply({ snow: true });
+    return;
+  }
+  // Fallback mínimo si no cargó theme-loader.js
   const link = document.getElementById('theme-css');
   if (!link) return;
-
   const qs = new URL(location).searchParams;
-  const qsTheme  = (qs.get('theme') || '').trim();
-  const stored   = (localStorage.getItem('ec_theme') || '').trim();
-  const cfgTheme = (window.APP_CONFIG && window.APP_CONFIG.theme) ? String(window.APP_CONFIG.theme) : '';
-  const backendDefault = await fetchDefaultThemeFromServer();
-  const chosen   = (qsTheme || stored || cfgTheme || backendDefault || 'default').replace(/[^a-z0-9._-]/gi,'');
-
-  // Si ya apunta al mismo path, no recargues
-  const currentPath = new URL(link.href, location.href).pathname;
-  const targetPath  = new URL(`CSS/themes/${chosen}.css`, location.href).pathname;
-  if (currentPath !== targetPath){
-    const bust = (window.APP_CONFIG && window.APP_CONFIG.version)
-      ? `?v=${window.APP_CONFIG.version}` : `?v=${Date.now()}`;
-    link.href = `CSS/themes/${chosen}.css${bust}`;
-    link.onerror = ()=>{ if (chosen !== 'default') link.href = `CSS/themes/default.css${bust}`; };
-    try { localStorage.setItem('ec_theme', chosen); } catch {}
-  }
-
-  // Paletas extendidas (sumo 'plata' y 'champagne' que usa el confetti)
-  const paletteRaw = ((qs.get('palette') || (window.APP_CONFIG?.palette) || '') + '').toLowerCase();
-  const allowedPalettes = new Set(['','rojo','verde','oro','plata','champagne']);
-  const palette = allowedPalettes.has(paletteRaw) ? paletteRaw : '';
-  document.documentElement.setAttribute('data-palette', palette);
-
-  // Nieve: solo si se pidió (APP_CONFIG.snow o ?snow=1)
-  const snowOn = (qs.get('snow') === '1') || !!(window.APP_CONFIG && window.APP_CONFIG.snow);
+  const theme = (qs.get('theme') || 'default').replace(/[^a-z0-9._-]/gi, '');
+  link.href = `CSS/themes/${theme}.css?v=${Date.now()}`;
+  const snowOn = qs.get('snow') === '1' || theme === 'navidad';
   document.documentElement.classList.toggle('snow-enabled', snowOn);
+  if (snowOn) startSnow(180);
 }
-document.addEventListener('DOMContentLoaded', applyThemeFromConfig);
-
-// Antes:
-// document.addEventListener('DOMContentLoaded', ()=> startSnow(180));
-
-// Después: solo si el <html> tiene la clase (puesta por el theme loader)
-document.addEventListener('DOMContentLoaded', ()=>{
-  if (document.documentElement.classList.contains('snow-enabled')){
-    startSnow(180);
-  }
-});

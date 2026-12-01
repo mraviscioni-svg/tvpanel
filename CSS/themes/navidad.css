@@ -1,3 +1,8 @@
+/* ========= Estancia Cardoso - Theme: Navidad =========
+   Paleta rojo / verde / oro + nieve cayendo (autocontenida).
+   La nieve vive EN este theme (como el confetti en anio-nuevo).
+========================================================= */
+
 :root{
   --bg:#0f1511;
   --accent:#b52635;
@@ -5,7 +10,6 @@
   --accent-2:#e3c15a;
   --text:#f9f7f1;
   --muted:#cbc8bc;
-
   --gold:#e3c15a;
   --stroke:rgba(227,193,90,.34);
 }
@@ -28,6 +32,24 @@ html[data-palette="rojo"]{
   --accent-2:#f5a581;
 }
 
+html, body{
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="navidad"],
+body.theme-classic{
+  background: var(--bg) !important;
+  color: var(--text);
+}
+
+header,
+body.theme-classic header.top-bar,
+body.theme-classic header{
+  background: linear-gradient(180deg, #1a2a1c, #0f1511) !important;
+  border-bottom: 1px solid rgba(227,193,90,.28) !important;
+}
+
 .category-title{
   border-color:rgba(227,193,90,.72) !important;
   background:linear-gradient(
@@ -39,7 +61,48 @@ html[data-palette="rojo"]{
   ) !important;
 }
 
-/* Si está activada nieve por query/config, se ve mejor en este theme */
-html.snow-enabled .snow i{
-  background:rgba(255,255,255,.92);
+.badge,
+.badge-offer{
+  background: var(--accent-2) !important;
+  color: #1a1208 !important;
+}
+
+.item-price,
+.clock-time .hm,
+.price-amount,
+.promo-price,
+.amount{
+  color: var(--accent-2) !important;
+  text-shadow: 0 0 14px rgba(227,193,90,.22);
+}
+
+/* ===== Nieve cayendo (capa .snow + <i> generados por startSnow) ===== */
+html.snow-enabled .snow,
+html[data-theme="navidad"] .snow{
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+html.snow-enabled .snow i,
+html[data-theme="navidad"] .snow i{
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: var(--sz, 4px);
+  height: var(--sz, 4px);
+  border-radius: 50%;
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 0 6px rgba(255,255,255,.35);
+  opacity: var(--o, .7);
+  animation: navidad-snow-fall var(--d, 10s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes navidad-snow-fall{
+  to{
+    transform: translate(var(--tx, 0), 110vh);
+  }
 }

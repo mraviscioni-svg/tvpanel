@@ -67,15 +67,25 @@ async function loadMundialFixtures() {
   }
 }
 
-function startFixturesPolling() {
+async function startFixturesPolling() {
   if (!document.getElementById('fixtures-track')) return;
+  try {
+    if (window.TvTheme && typeof window.TvTheme.resolveTheme === 'function') {
+      const theme = await window.TvTheme.resolveTheme();
+      if (theme !== 'mundialista') return;
+    } else if (!document.body.classList.contains('index2-mundial') && !document.body.classList.contains('promo-v3')) {
+      return;
+    }
+  } catch (_) {
+    return;
+  }
   loadMundialFixtures();
   if (fixturesPollTimer) clearInterval(fixturesPollTimer);
   fixturesPollTimer = setInterval(loadMundialFixtures, FIXTURES_POLL_MS);
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', startFixturesPolling);
+  document.addEventListener('DOMContentLoaded', () => startFixturesPolling());
 } else {
   startFixturesPolling();
 }
