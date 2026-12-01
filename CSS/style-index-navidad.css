@@ -1,0 +1,231 @@
+/* =========================================================
+   Estancia Cardoso — Cartelera Navidad (index-navidad.html)
+   Estética festiva + nieve cayendo (autocontenida).
+   No depende de theme-loader ni de ?snow=1.
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@500;700;800;900&display=swap");
+
+:root{
+  --bg:#0c1610;
+  --bg-deep:#07100b;
+  --accent:#b52635;
+  --accent-deep:#7e1c2c;
+  --accent-2:#e3c15a;
+  --gold:#f0d78a;
+  --text:#f9f7f1;
+  --muted:#c9c4b4;
+  --stroke:rgba(227,193,90,.38);
+  --green:#1f6b3a;
+  --green-deep:#164a29;
+}
+
+html, body.navidad-fest{
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(181,38,53,.22), transparent 55%),
+    radial-gradient(800px 480px at 92% 8%, rgba(227,193,90,.14), transparent 50%),
+    radial-gradient(700px 600px at 50% 110%, rgba(31,107,58,.18), transparent 55%),
+    var(--bg-deep);
+  color: var(--text);
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+body.navidad-fest .app{
+  position: relative;
+}
+
+/* ---------- Header festivo ---------- */
+body.navidad-fest header{
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #1a2f20 0%, #0f1a13 70%, #0c1610 100%);
+  border-bottom: 1px solid var(--stroke);
+  box-shadow:
+    inset 0 -1px 0 rgba(227,193,90,.18),
+    0 10px 28px rgba(0,0,0,.35);
+}
+
+/* Luces navideñas */
+body.navidad-fest header::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:6px;
+  height:10px;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle, #ff5a5a 0 2px, transparent 3px),
+    radial-gradient(circle, #ffe08a 0 2px, transparent 3px),
+    radial-gradient(circle, #6dff9a 0 2px, transparent 3px),
+    radial-gradient(circle, #ffd166 0 2px, transparent 3px);
+  background-size: 64px 10px, 64px 10px, 64px 10px, 64px 10px;
+  background-position: 0 0, 16px 0, 32px 0, 48px 0;
+  background-repeat: repeat-x;
+  opacity: .9;
+  animation: navidad-lights 1.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px rgba(255,210,100,.35));
+}
+
+@keyframes navidad-lights{
+  from{ opacity:.55; filter: drop-shadow(0 0 2px rgba(255,210,100,.2)); }
+  to  { opacity:1;   filter: drop-shadow(0 0 8px rgba(255,210,100,.55)); }
+}
+
+body.navidad-fest .brand img{
+  max-height: 86px;
+  filter:
+    drop-shadow(0 4px 14px rgba(0,0,0,.45))
+    drop-shadow(0 0 18px rgba(227,193,90,.22));
+}
+
+body.navidad-fest .clock-date{
+  color: var(--gold);
+  letter-spacing: .4px;
+}
+
+body.navidad-fest .clock-time .hm{
+  color: var(--text);
+  text-shadow: 0 0 18px rgba(227,193,90,.28);
+}
+
+body.navidad-fest .clock-time .ampm{
+  color: var(--accent-2);
+}
+
+/* ---------- Panel listado ---------- */
+body.navidad-fest .menu{
+  background: #101912;
+  box-shadow:
+    inset 0 0 0 1px rgba(227,193,90,.16),
+    0 14px 36px rgba(0,0,0,.42);
+}
+
+body.navidad-fest .menu::before{
+  background:
+    linear-gradient(180deg, rgba(8,14,10,.58), rgba(8,14,10,.72));
+}
+
+body.navidad-fest .menu-header{
+  border-bottom: 1px solid rgba(227,193,90,.18);
+}
+
+body.navidad-fest .menu-header h2{
+  font-family: "Cinzel", "Montserrat", serif;
+  font-weight: 700;
+  letter-spacing: .8px;
+  color: var(--gold);
+  text-shadow: 0 0 16px rgba(227,193,90,.2);
+}
+
+body.navidad-fest .badge{
+  background: linear-gradient(180deg, #f0d78a, #d4a84a);
+  color: #1a1208;
+  border: 1px solid rgba(227,193,90,.65);
+  box-shadow: 0 0 0 1px rgba(181,38,53,.25), 0 6px 16px rgba(227,193,90,.22);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+body.navidad-fest .category-title{
+  font-family: "Cinzel", "Montserrat", serif;
+  color: #fff8e8 !important;
+  border-color: rgba(227,193,90,.72) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(126,28,44,.95) 0%,
+    rgba(126,28,44,.95) 50%,
+    rgba(33,109,59,.88) 50%,
+    rgba(33,109,59,.88) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    0 8px 22px rgba(0,0,0,.28);
+}
+
+body.navidad-fest .item{
+  background: rgba(255,255,255,.035);
+  border: 1px dashed rgba(227,193,90,.22);
+}
+
+body.navidad-fest .item-name{
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+
+body.navidad-fest .badge-offer{
+  background: linear-gradient(180deg, #f0d78a, #d4a84a);
+  color: #1a1208;
+}
+
+body.navidad-fest .item-price{
+  color: var(--accent-2) !important;
+  text-shadow:
+    0 0 14px rgba(227,193,90,.35),
+    0 0 28px rgba(227,193,90,.18);
+}
+
+body.navidad-fest .item-unit{
+  color: var(--muted);
+}
+
+/* ---------- Panel derecho ---------- */
+body.navidad-fest .right,
+body.navidad-fest #rightPanel{
+  background: #0e1611;
+  box-shadow: inset 0 0 0 1px rgba(227,193,90,.14);
+}
+
+body.navidad-fest .stack{
+  outline: 1px solid rgba(227,193,90,.14);
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+
+/* ---------- Footer ---------- */
+body.navidad-fest footer{
+  background: linear-gradient(180deg, #0c1610, #08110c);
+}
+
+body.navidad-fest .footer-box{
+  background: #101912;
+  border: 1px solid rgba(227,193,90,.18);
+  box-shadow: 0 10px 28px rgba(0,0,0,.4);
+}
+
+body.navidad-fest .foot-title{
+  font-family: "Cinzel", "Montserrat", serif;
+  color: var(--gold);
+  letter-spacing: .5px;
+}
+
+/* ---------- Nieve (siempre activa en esta página) ---------- */
+body.navidad-fest .snow{
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+body.navidad-fest .snow i{
+  position: absolute;
+  top: -16px;
+  left: var(--x, 50%);
+  width: var(--sz, 4px);
+  height: var(--sz, 4px);
+  border-radius: 50%;
+  background: rgba(255,255,255,.96);
+  box-shadow:
+    0 0 6px rgba(255,255,255,.45),
+    0 0 12px rgba(255,255,255,.18);
+  opacity: var(--o, .75);
+  animation: navidad-fest-fall var(--d, 10s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes navidad-fest-fall{
+  0%{
+    transform: translate3d(0, -2vh, 0);
+  }
+  100%{
+    transform: translate3d(var(--tx, 0), 110vh, 0);
+  }
+}
