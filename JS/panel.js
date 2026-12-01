@@ -22,7 +22,35 @@ function qsParamInt(name, def){ const u=new URL(location.href); const v=parseInt
     document.documentElement.classList.toggle('snow-enabled', snowOn);
   };
 
+  function startSnow(n){
+    let layer = document.querySelector('.snow');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'snow';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+    layer.innerHTML = '';
+    const count = n || 180;
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement('i');
+      f.style.setProperty('--x', Math.random() * 100 + '%');
+      f.style.setProperty('--d', 6 + Math.random() * 8 + 's');
+      f.style.setProperty('--o', (0.35 + Math.random() * 0.65).toFixed(2));
+      f.style.setProperty('--tx', Math.random() * 40 - 20 + 'px');
+      f.style.setProperty('--sz', 2 + Math.random() * 5 + 'px');
+      layer.appendChild(f);
+    }
+  }
+
+  const bootSnow = () => {
+    if (!document.documentElement.classList.contains('snow-enabled')) return;
+    if (document.body) startSnow(180);
+    else document.addEventListener('DOMContentLoaded', () => startSnow(180), { once: true });
+  };
+
   applyTheme(theme);
+  bootSnow();
 
   // Preferir theme del admin si no vino por query
   if (!themeParam) {
@@ -30,7 +58,10 @@ function qsParamInt(name, def){ const u=new URL(location.href); const v=parseInt
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         const backend = (data && data.defaultTheme) ? String(data.defaultTheme) : '';
-        if (backend) applyTheme(backend);
+        if (backend) {
+          applyTheme(backend);
+          bootSnow();
+        }
       })
       .catch(() => {});
   }
@@ -41,10 +72,11 @@ function qsParamInt(name, def){ const u=new URL(location.href); const v=parseInt
 
   // helpers opcionales
   window.setTheme = (name) => {
-    const l = document.getElementById('theme-css');
-    if (l){ l.href = `CSS/themes/${name}.css`; localStorage.setItem('ec_theme', name); }
+    applyTheme(name);
+    bootSnow();
   };
   window.setPalette = (name) => document.documentElement.setAttribute('data-palette', String(name||''));
+  window.startSnow = startSnow;
 })();
 
 /* ==== Reloj ==== */

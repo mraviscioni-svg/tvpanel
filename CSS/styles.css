@@ -239,24 +239,27 @@ footer{padding:0 12px 12px;background:linear-gradient(180deg,#0b0b0b,#0a0a0a)}
   border-width:3px;
 }
 
-/* ===== Nieve (theme navidad / ?snow=1) ===== */
-html.snow-enabled .snow{
+/* ===== Nieve (fallback; navidad.css también la trae completa) ===== */
+html.snow-enabled .snow,
+html[data-theme="navidad"] .snow{
   pointer-events:none;
   position:fixed;
   inset:0;
   z-index:9999;
   overflow:hidden;
 }
-html.snow-enabled .snow i{
+html.snow-enabled .snow i,
+html[data-theme="navidad"] .snow i{
   position:absolute;
   top:-12px;
   left:var(--x, 50%);
   width:var(--sz, 4px);
   height:var(--sz, 4px);
   border-radius:50%;
-  background:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.95);
   opacity:var(--o, .7);
   animation:tv-snow-fall var(--d, 10s) linear infinite;
+  will-change:transform;
 }
 @keyframes tv-snow-fall{
   to{ transform:translate(var(--tx, 0), 110vh); }

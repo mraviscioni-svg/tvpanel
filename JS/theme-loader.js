@@ -91,8 +91,10 @@
     const qs = new URL(global.location.href).searchParams;
     const forcedOff = qs.get('snow') === '0';
     const forcedOn = qs.get('snow') === '1' || !!(global.APP_CONFIG && global.APP_CONFIG.snow);
+    // Navidad siempre trae nieve (salvo ?snow=0)
     const snowOn = !forcedOff && (forcedOn || theme === 'navidad');
     document.documentElement.classList.toggle('snow-enabled', snowOn);
+    document.documentElement.setAttribute('data-theme', theme);
     return snowOn;
   }
 
