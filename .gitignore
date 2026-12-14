@@ -47,3 +47,12 @@ IMG/CORTES/VIDEO/*
 !IMG/CORTES/VIDEO/*.mp4
 !IMG/CORTES/VIDEO/*.webm
 !IMG/CORTES/VIDEO/*.mov
+
+# Presentaciones ejecutivas / CISO / CEL (solo local, no subir)
+*.pptx
+~$*
+assets/
+presentacion*.html
+build-*-ppt.ps1
+build-arquitectura-deploy.ps1
+Arquitectura-Despliegue*.doc
