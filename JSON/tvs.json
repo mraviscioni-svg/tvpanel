@@ -9,7 +9,7 @@
             "title": "TV 1",
             "tag": "TV",
             "description": "Televisor Cartelera 1",
-            "url": "index2.html?ppc=10&start=0&ppp=30&j=JSON\/productos.json",
+            "url": "index2.html?ppc=10&start=0&ppp=30&j=JSON\/productos.json&cj=JSON\/carrusel-cortes-tv1.json",
             "active": true
         },
         {
@@ -17,7 +17,7 @@
             "title": "TV 2",
             "tag": "TV",
             "description": "Televisor Cartelera 2",
-            "url": "index2.html?ppc=10&start=31&ppp=30&j=JSON\/productos.json&p=2&stacks=1",
+            "url": "index2.html?ppc=10&start=31&ppp=30&j=JSON\/productos.json&p=2&stacks=1&cj=JSON\/carrusel-cortes-tv2.json",
             "active": true
         },
         {
@@ -25,7 +25,7 @@
             "title": "TV 3",
             "tag": "TV",
             "description": "Televisor Cartelera 3",
-            "url": "index2.html?ppc=9&start=61&ppp=30&j=JSON\/productos.json",
+            "url": "index2.html?ppc=9&start=61&ppp=30&j=JSON\/productos.json&cj=JSON\/carrusel-cortes-tv3.json",
             "active": true
         },
         {
